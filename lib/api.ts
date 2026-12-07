@@ -609,6 +609,25 @@ export async function getProducts(params?: GetProductsParams): Promise<ApiProduc
   return handleRes<ApiProduct[]>(res);
 }
 
+export type ApiFeaturedProduct = {
+  id: string;
+  position: number;
+  product: ApiProduct | null;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+/** GET /featured — curated homepage products, ordered by position. Cached on the `featured` tag. */
+export async function getFeaturedProducts(): Promise<ApiProduct[]> {
+  const res = await fetch(`${API_BASE}/featured`, {
+    next: { tags: ["featured"], revalidate: false },
+  });
+  const items = await handleRes<ApiFeaturedProduct[]>(res);
+  return items
+    .map((item) => item.product)
+    .filter((product): product is ApiProduct => product != null && (product.status == null || product.status === "active"));
+}
+
 /**
  * GET /products/mine — list current user's products. Uses Bearer token if provided, otherwise cookie (credentials).
  */

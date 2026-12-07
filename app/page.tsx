@@ -40,11 +40,11 @@ export default async function HomePage() {
       <HeroSection slides={slides} />
       <CategoriesCards categories={categories} />
       <BuyRentSection />
-      <CategoryGrid categories={categories} />
       <FeaturedListings />
       <WineriesSection />
       <RegionSection regions={regions} />
       <EventsSection />
+      <CategoryGrid categories={categories} />
       <NewsSection />
       <HowItWorks />
     </>

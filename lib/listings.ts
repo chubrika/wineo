@@ -5,7 +5,7 @@ import type {
   ListingSortOption,
   EquipmentCategory,
 } from "@/types/listing";
-import { getProducts, getProductBySlug, type ApiProduct } from "@/lib/api";
+import { getProducts, getProductBySlug, getFeaturedProducts, type ApiProduct } from "@/lib/api";
 import { compareByPromotionThenCreatedAtDesc, getPromotionRank, normalizeApiProductPromotion } from "@/lib/promotion";
 
 /** Map backend product to frontend Listing for display. */
@@ -180,15 +180,11 @@ export async function getLatestListings(
   }
 }
 
-/** Featured listings for homepage; prepared for monetization. */
-export async function getFeaturedListings(limit: number = 6): Promise<Listing[]> {
+/** Curated homepage products from GET /api/featured, in admin-defined order. */
+export async function getFeaturedListings(): Promise<Listing[]> {
   try {
-    const list = await getProducts({ status: "active", limit: 100 });
-    const mapped = list.map(mapApiProductToListing);
-    // const featured = mapped.filter((l) => l.promotionType === "featured" || l.promotionType === "homepageTop");
-        const featured =  [...mapped]
-  .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    return featured.sort(compareByPromotionThenCreatedAtDesc).slice(0, limit);
+    const products = await getFeaturedProducts();
+    return products.map(mapApiProductToListing);
   } catch {
     return [];
   }
