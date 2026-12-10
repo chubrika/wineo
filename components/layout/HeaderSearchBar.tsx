@@ -26,7 +26,7 @@ export function HeaderSearchBar() {
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
           placeholder="ძებნა"
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 pr-9 text-sm text-zinc-900 placeholder-zinc-500  focus:outline-none normal-font"
+          className="w-full rounded-full border border-zinc-200 bg-white px-3 py-2 pr-9 text-sm text-zinc-900 placeholder-zinc-500  focus:outline-none normal-font"
           aria-label="ძებნა"
         />
         <button
